@@ -181,3 +181,32 @@ function carToApi(car: CarInput) {
     note: car.note,
   };
 }
+
+export type AdminOverview = {
+  totalUsers: number;
+  totalEvents: number;
+  totalCars: number;
+  totalPassengers: number;
+  users: Array<{
+    id: string;
+    username: string;
+    createdAt: string;
+    eventCount: number;
+    carCount: number;
+  }>;
+  events: Array<{
+    id: string;
+    name: string;
+    date: string;
+    destination: string | null;
+    shareCode: string;
+    creatorName: string;
+    createdAt: string;
+    carCount: number;
+    passengerCount: number;
+  }>;
+};
+export const getAdminAccess = () =>
+  request<{ isAdmin: boolean }>("/admin/access", { cache: "no-store" });
+export const getAdminOverview = () =>
+  request<AdminOverview>("/admin/overview", { cache: "no-store" });

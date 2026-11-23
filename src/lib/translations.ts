@@ -1,5 +1,23 @@
 export type Language = "en" | "nb";
 export const norwegian: Record<string, string> = {
+  "Admin unavailable": "Admin er ikke tilgjengelig",
+  "This page requires an authorised admin session. If you have access, try refreshing.":
+    "Denne siden krever en godkjent adminøkt. Prøv å oppdatere siden hvis du har tilgang.",
+  Users: "Brukere",
+  Carpools: "Samkjøringer",
+  "Passenger bookings": "Passasjerplasser bestilt",
+  "Read-only overview of users and carpools.":
+    "Oversikt over brukere og samkjøringer. Kun lesetilgang.",
+  Refresh: "Oppdater",
+  Totals: "Totaltall",
+  "Latest 100 users": "Siste 100 brukere",
+  "Latest 100 carpools": "Siste 100 samkjøringer",
+  Created: "Opprettet",
+  Organiser: "Arrangør",
+  Carpool: "Samkjøring",
+  "No users yet.": "Ingen brukere ennå.",
+  "No carpools yet.": "Ingen samkjøringer ennå.",
+
   "Name must be between 2 and 40 characters.":
     "Navnet må være mellom 2 og 40 tegn.",
   "Please enter a valid phone number.": "Skriv inn et gyldig telefonnummer.",

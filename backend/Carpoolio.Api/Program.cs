@@ -21,6 +21,8 @@ builder.Services.AddSingleton(dataSource);
 builder.Services.AddDbContext<CarpoolDbContext>(options => options.UseNpgsql(connectionString));
 builder.Services.AddScoped<CarpoolRepository>();
 builder.Services.AddScoped<DashboardRepository>();
+builder.Services.AddScoped<AdminRepository>();
+builder.Services.AddSingleton<AdminAccess>();
 builder.Services.AddSingleton<PhoneProtector>();
 builder.Services.AddSingleton<DashboardCredentials>();
 builder.Services.AddSingleton<RecentLogStore>();
@@ -79,6 +81,7 @@ app.MapDashboardEndpoints();
 
 var api = app.MapGroup("/api");
 api.MapIdentityEndpoints();
+api.MapAdminEndpoints();
 var eventsApi = api.MapGroup("/events").WithTags("Events");
 var carsApi = api.MapGroup("/cars").WithTags("Cars");
 

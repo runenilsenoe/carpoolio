@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
 import { Route as NewRouteImport } from './routes/new'
 import { Route as ECodeRouteImport } from './routes/e.$code'
 import { Route as SCodeRouteImport } from './routes/s.$code'
@@ -17,6 +18,11 @@ import { Route as SCodeRouteImport } from './routes/s.$code'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NewRoute = NewRouteImport.update({
@@ -37,12 +43,14 @@ const SCodeRoute = SCodeRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
   '/new': typeof NewRoute
   '/e/$code': typeof ECodeRoute
   '/s/$code': typeof SCodeRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
   '/new': typeof NewRoute
   '/e/$code': typeof ECodeRoute
   '/s/$code': typeof SCodeRoute
@@ -50,20 +58,22 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
   '/new': typeof NewRoute
   '/e/$code': typeof ECodeRoute
   '/s/$code': typeof SCodeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/new' | '/e/$code' | '/s/$code'
+  fullPaths: '/' | '/admin' | '/new' | '/e/$code' | '/s/$code'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/new' | '/e/$code' | '/s/$code'
-  id: '__root__' | '/' | '/new' | '/e/$code' | '/s/$code'
+  to: '/' | '/admin' | '/new' | '/e/$code' | '/s/$code'
+  id: '__root__' | '/' | '/admin' | '/new' | '/e/$code' | '/s/$code'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRoute
   NewRoute: typeof NewRoute
   ECodeRoute: typeof ECodeRoute
   SCodeRoute: typeof SCodeRoute
@@ -76,6 +86,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/new': {
@@ -104,6 +121,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRoute,
   NewRoute: NewRoute,
   ECodeRoute: ECodeRoute,
   SCodeRoute: SCodeRoute,

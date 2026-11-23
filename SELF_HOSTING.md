@@ -85,3 +85,20 @@ Back up the database with:
 ```sh
 docker-compose exec -T db pg_dump -U carpoolio carpoolio > backup.sql
 ```
+
+## Private admin page
+
+`/admin` is a read-only overview of totals and the latest 100 users and carpools.
+Set `ADMIN_USER_IDS` on the **API** service to a comma-separated list of existing
+user UUIDs, then restart the API. An empty value disables access. The Admin button
+only appears for those users, and the API enforces the same check on every request.
+
+To identify your own user, open `/api/me` in the browser where you already use
+Carpoolio and copy the `id` value. Keep the same browser session: a new identity
+creates a different user, even when the name and phone number match. Verify the
+user ID from your own session before granting access. Phone numbers are not
+verified and must never be used to grant administrative access.
+
+The page does not expose phone numbers, encrypted phone data, or session tokens.
+The existing `/dashboard` retains its separate HTTP Basic authentication.
+Keep actual admin IDs and credentials in your deployment environment, not Git.

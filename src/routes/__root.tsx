@@ -1,3 +1,4 @@
+import { AdminButton } from "@/components/AdminButton";
 import {
   PreferencesProvider,
   PreferenceControls,
@@ -142,6 +143,7 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   return (
     <QueryClientProvider client={queryClient}>
+      <AdminButton />
       <Outlet />
       <Toaster position="top-center" richColors />
     </QueryClientProvider>

@@ -10,6 +10,7 @@ services:
       DATABASE_URL: ${DATABASE_URL:?DATABASE_URL is required}
       PHONE_ENCRYPTION_KEY: ${PHONE_ENCRYPTION_KEY:?required}
       PHONE_HASH_KEY: ${PHONE_HASH_KEY:?required}
+      ADMIN_USER_IDS: ${ADMIN_USER_IDS:-}
       DASHBOARD_USERNAME: ${DASHBOARD_USERNAME:?required}
       DASHBOARD_PASSWORD: ${DASHBOARD_PASSWORD:?required}
       LOG_FILE_PATH: /app/logs/api.jsonl
