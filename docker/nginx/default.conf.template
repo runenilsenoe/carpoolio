@@ -1,9 +1,15 @@
+# Docker's embedded DNS follows container replacements during deployment.
+resolver 127.0.0.11 valid=5s;
+resolver_timeout 2s;
+
 upstream carpoolio_app {
-    server app:3000;
+    zone carpoolio_app 64k;
+    server app:3000 resolve;
 }
 
 upstream carpoolio_api {
-    server api:8080;
+    zone carpoolio_api 64k;
+    server api:8080 resolve;
 }
 
 server {
